@@ -91,7 +91,7 @@ export default function ThankYou() {
               })}
             </ul>
             <p className="mt-2 text-[12.5px] text-muted">
-              {available > 0 ? `Restam ${available} de 3. O André confirma consigo a reserva do lote que preferir.` : "Todas reservadas. O André contacta-o se algum lote ficar livre."}
+              {available === 1 ? "Resta a última de 3. O André confirma consigo a reserva." : available > 0 ? `Restam ${available} de 3. O André confirma consigo a reserva do lote que preferir.` : "Todas reservadas. O André contacta-o se algum lote ficar livre."}
             </p>
           </div>
 

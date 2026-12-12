@@ -18,7 +18,7 @@ export default function LotsTable() {
     <div>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-[15px] text-muted">
-          3 moradias iguais, lado a lado. {available > 0 ? <b className="text-ink">Restam {available} disponíveis.</b> : <b className="text-ink">Todas reservadas — peça para entrar na lista de espera.</b>}
+          3 moradias iguais, lado a lado. {available > 0 ? <b className="text-ink">{available === 1 ? "Resta a última disponível." : `Restam ${available} disponíveis.`}</b> : <b className="text-ink">Todas reservadas — peça para entrar na lista de espera.</b>}
         </p>
       </div>
       <div className="overflow-hidden rounded-xl border border-line">

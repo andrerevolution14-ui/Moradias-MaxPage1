@@ -12,7 +12,7 @@ export default function Urgency({ className = "" }: { className?: string }) {
         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-orange-500" />
       </span>
       <span>
-        {available > 0 ? `Restam ${available} de 3 moradias` : "As 3 moradias estão reservadas"} · Visitas ao terreno disponíveis esta semana
+        {available === 1 ? "Resta a última de 3 moradias" : available > 0 ? `Restam ${available} de 3 moradias` : "As 3 moradias estão reservadas"} · Visitas ao terreno disponíveis esta semana
       </span>
     </p>
   );

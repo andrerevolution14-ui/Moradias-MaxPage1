@@ -19,7 +19,7 @@ export function AvailabilityTitle({ className = "" }: { className?: string }) {
     available === 0
       ? "As 3 moradias estão reservadas. Entre na lista de espera."
       : available === 1
-        ? "Resta apenas 1 moradia. Verifique se continua livre."
+        ? "Resta a última moradia. Verifique se continua livre."
         : `Restam apenas ${available} moradias. Verifique se o seu lote continua livre.`;
   return <h2 className={className}>{t}</h2>;
 }

@@ -63,7 +63,7 @@ export default function Page() {
             <section id="unidades" className="sec">
               <h2 className="sec-title">Moradias disponíveis</h2>
               <LotsTable />
-              <InlineCta cta="inline_lotes" title="Confirme qual dos lotes livres pode ser seu." />
+              <InlineCta cta="inline_lotes" title="É a última das três. Confirme se continua livre." />
             </section>
 
             <Testimonials />
