@@ -71,7 +71,7 @@ export default function Page() {
               <h2 className="sec-title">Simulador de crédito habitação</h2>
               <p className="-mt-2 mb-4 text-[15px] text-muted">Quanto ficaria a pagar por mês, com a entrada fixa de 10%.</p>
               <Simulator />
-              <InlineCta cta="inline_simulador" title="A prestação cabe no seu orçamento? Fale com o André antes que os lotes acabem." />
+              <InlineCta cta="inline_simulador" title="A prestação cabe no seu orçamento? Fale com o André antes que a última seja reservada." />
             </section>
             <BuyInPlan />
             <Details />
