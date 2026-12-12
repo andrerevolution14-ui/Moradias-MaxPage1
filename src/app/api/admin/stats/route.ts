@@ -12,11 +12,11 @@ export async function GET(req: NextRequest) {
 
   const [totals] = await sql<{ sessions: number; views: number }[]>`
     SELECT count(DISTINCT session)::int AS sessions, count(*)::int AS views
-    FROM events WHERE type = 'view' AND path = '/' AND created_at > ${since}`;
+    FROM events WHERE type = 'view' AND path IN ('/', '/moradia') AND created_at > ${since}`;
 
   const [engage] = await sql<{ avg_time: number; median_time: number; avg_scroll: number }[]>`
-    WITH t AS (SELECT session, sum(value) AS secs FROM events WHERE type = 'time' AND path = '/' AND created_at > ${since} GROUP BY session),
-         s AS (SELECT session, max(value) AS pct FROM events WHERE type = 'scroll' AND path = '/' AND created_at > ${since} GROUP BY session)
+    WITH t AS (SELECT session, sum(value) AS secs FROM events WHERE type = 'time' AND path = '/moradia' AND created_at > ${since} GROUP BY session),
+         s AS (SELECT session, max(value) AS pct FROM events WHERE type = 'scroll' AND path = '/moradia' AND created_at > ${since} GROUP BY session)
     SELECT coalesce(round(avg(t.secs)), 0)::int AS avg_time,
            coalesce(round(percentile_cont(0.5) WITHIN GROUP (ORDER BY t.secs)), 0)::int AS median_time,
            coalesce((SELECT round(avg(pct)) FROM s), 0)::int AS avg_scroll
@@ -24,7 +24,13 @@ export async function GET(req: NextRequest) {
 
   const step = (where: ReturnType<typeof sql>) =>
     sql<{ n: number }[]>`SELECT count(DISTINCT session)::int AS n FROM events WHERE created_at > ${since} AND ${where}`.then((r) => r[0].n);
-  const [formOpen, leads, thanks, guide, whatsapp] = await Promise.all([
+  const [landing, vslPlay, vsl50, vslEnd, ctaClick, fullPage, formOpen, leads, thanks, guide, whatsapp] = await Promise.all([
+    step(sql`type = 'view' AND path = '/'`),
+    step(sql`type = 'vsl' AND name = 'play'`),
+    step(sql`type = 'vsl' AND name = 'p50'`),
+    step(sql`type = 'vsl' AND name = 'p100'`),
+    step(sql`type = 'cta'`),
+    step(sql`type = 'view' AND path = '/moradia'`),
     step(sql`type = 'form_open'`),
     step(sql`type = 'lead'`),
     step(sql`type = 'view' AND path = '/obrigado'`),
@@ -34,7 +40,7 @@ export async function GET(req: NextRequest) {
 
   const sections = await sql<{ name: string; n: number }[]>`
     SELECT name, count(DISTINCT session)::int AS n FROM events
-    WHERE type = 'section' AND path = '/' AND created_at > ${since}
+    WHERE type = 'section' AND path = '/moradia' AND created_at > ${since}
     GROUP BY name ORDER BY n DESC LIMIT 15`;
   const guideSections = await sql<{ name: string; n: number }[]>`
     SELECT name, count(DISTINCT session)::int AS n FROM events
@@ -46,15 +52,15 @@ export async function GET(req: NextRequest) {
     GROUP BY name ORDER BY n DESC LIMIT 15`;
   const sources = await sql<{ name: string; n: number }[]>`
     SELECT coalesce(meta->>'source', 'direto') AS name, count(DISTINCT session)::int AS n FROM events
-    WHERE type = 'view' AND path = '/' AND created_at > ${since}
+    WHERE type = 'view' AND path IN ('/', '/moradia') AND created_at > ${since}
     GROUP BY 1 ORDER BY n DESC LIMIT 8`;
   const devices = await sql<{ name: string; n: number }[]>`
     SELECT coalesce(meta->>'device', '?') AS name, count(DISTINCT session)::int AS n FROM events
-    WHERE type = 'view' AND path = '/' AND created_at > ${since}
+    WHERE type = 'view' AND path IN ('/', '/moradia') AND created_at > ${since}
     GROUP BY 1 ORDER BY n DESC`;
   const daily = await sql<{ day: string; n: number }[]>`
     SELECT to_char(date_trunc('day', created_at AT TIME ZONE 'Europe/Lisbon'), 'DD/MM') AS day, count(DISTINCT session)::int AS n
-    FROM events WHERE type = 'view' AND path = '/' AND created_at > ${since}
+    FROM events WHERE type = 'view' AND path IN ('/', '/moradia') AND created_at > ${since}
     GROUP BY date_trunc('day', created_at AT TIME ZONE 'Europe/Lisbon') ORDER BY date_trunc('day', created_at AT TIME ZONE 'Europe/Lisbon')`;
 
   return NextResponse.json(
@@ -65,7 +71,13 @@ export async function GET(req: NextRequest) {
       medianTime: engage?.median_time || 0,
       avgScroll: engage?.avg_scroll || 0,
       funnel: [
-        ["Visitas", totals.sessions],
+        ["Visitas (total)", totals.sessions],
+        ["Entraram na landing (vídeo)", landing],
+        ["Deram play no vídeo", vslPlay],
+        ["Viram metade do vídeo", vsl50],
+        ["Viram o vídeo até ao fim", vslEnd],
+        ["Carregaram em \"Ver a casa completa\"", ctaClick],
+        ["Viram a página completa", fullPage],
         ["Abriram o formulário", formOpen],
         ["Enviaram o pedido", leads],
         ["Viram a página de obrigado", thanks],

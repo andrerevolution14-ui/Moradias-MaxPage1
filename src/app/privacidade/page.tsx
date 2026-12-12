@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Política de privacidade · Domaine 
 export default function Privacidade() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 text-[15px] leading-relaxed">
-      <Link href="/" className="text-sm text-brand underline">← Voltar ao imóvel</Link>
+      <Link href="/moradia" className="text-sm text-brand underline">← Voltar ao imóvel</Link>
       <h1 className="mt-4 text-2xl font-bold">Política de privacidade</h1>
       <div className="mt-6 space-y-4">
         <p><b>Responsável pelo tratamento:</b> {PROMOTER.name}, promotor do empreendimento Domaine XXV (Oliveirinha, Aveiro). Contacto: {PROMOTER.phoneDisplay}.</p>

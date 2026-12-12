@@ -23,6 +23,17 @@ export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "979841341
 /** Valor enviado com cada Lead (o mais alto do funil: o preço da moradia). Outros eventos vão sem valor. */
 export const META_LEAD_VALUE = { value: 329000, currency: "EUR" } as const;
 
+/**
+ * VSL da landing page (vídeo vertical 9:16). Enquanto o vídeo final não chega, usa o vídeo curto das moradias.
+ * Para trocar: pôr o ficheiro em public/videos/vsl.mp4 (+ vsl-poster.webp) e mudar aqui.
+ */
+export const VSL = {
+  src: "/videos/moradias.mp4",
+  poster: "/videos/moradias-poster.webp",
+  /** Página completa (a "max page") para onde o botão leva */
+  next: "/moradia",
+} as const;
+
 export const PROMOTER = {
   name: "André Queirós",
   role: "Promotor do projeto",

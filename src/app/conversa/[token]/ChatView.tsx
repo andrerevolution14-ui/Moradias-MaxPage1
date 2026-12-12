@@ -86,7 +86,7 @@ export default function ChatView() {
     <div className="flex h-dvh flex-col bg-soft">
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-2xl items-center gap-3 px-3 py-2.5">
-          <Link href="/" className="grid h-9 w-9 place-items-center rounded-full hover:bg-soft" aria-label="Voltar ao imóvel"><IconArrowL /></Link>
+          <Link href="/moradia" className="grid h-9 w-9 place-items-center rounded-full hover:bg-soft" aria-label="Voltar ao imóvel"><IconArrowL /></Link>
           <Image src={PROMOTER.avatar} alt={PROMOTER.name} width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="font-bold">{PROMOTER.name}</div>
@@ -99,7 +99,7 @@ export default function ChatView() {
 
       <div className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-2xl space-y-3 px-3 py-4">
-          <Link href="/" className="flex items-center gap-3 rounded-xl border border-line bg-white p-2.5">
+          <Link href="/moradia" className="flex items-center gap-3 rounded-xl border border-line bg-white p-2.5">
             <Image src="/images/fachada-principal.webp" alt="" width={84} height={56} className="h-14 w-[84px] rounded-lg object-cover" />
             <div className="min-w-0 text-[13.5px] leading-tight">
               <div className="font-semibold">Moradia T3 com jardim · Oliveirinha</div>

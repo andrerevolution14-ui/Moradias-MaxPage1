@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { clip } from "@/lib/server-utils";
 
 // Estatísticas anónimas do site (sem cookies, sem IP): visitas, secções vistas, cliques, tempo e scroll.
-const TYPES = new Set(["view", "section", "click", "time", "scroll", "form_open", "lead", "whatsapp"]);
+const TYPES = new Set(["view", "section", "click", "time", "scroll", "form_open", "lead", "whatsapp", "vsl", "cta"]);
 
 export async function POST(req: NextRequest) {
   let body: { s?: unknown; e?: unknown } = {};

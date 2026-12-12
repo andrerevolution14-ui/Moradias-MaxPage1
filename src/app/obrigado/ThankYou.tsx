@@ -60,7 +60,7 @@ export default function ThankYou() {
     <main className="min-h-dvh bg-soft pb-12">
       <header className="border-b border-line bg-paper">
         <div className="mx-auto flex h-[60px] max-w-2xl items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-1.5 text-sm text-muted"><IconArrowL size={18} /> Voltar</Link>
+          <Link href="/moradia" className="flex items-center gap-1.5 text-sm text-muted"><IconArrowL size={18} /> Voltar</Link>
           <span className="font-serif text-[20px] font-semibold tracking-wide">Domaine XXV</span>
           <span className="w-16" />
         </div>
@@ -152,7 +152,7 @@ export default function ThankYou() {
           <p className="mt-3 text-center text-[12.5px] text-white/70">Ou ligue: <a href={PROMOTER.phoneHref} className="underline">{PROMOTER.phoneDisplay}</a></p>
         </section>
 
-        <p className="mt-6 text-center text-[13px]"><Link href="/" className="text-brand underline">Voltar à página das moradias</Link></p>
+        <p className="mt-6 text-center text-[13px]"><Link href="/moradia" className="text-brand underline">Voltar à página das moradias</Link></p>
       </div>
     </main>
   );
